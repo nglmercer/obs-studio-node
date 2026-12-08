@@ -191,6 +191,17 @@ static obs_data_t *UpdateRecordingSettings_amd_cqp(int cqp)
 	return settings;
 }
 
+static obs_data_t *UpdateRecordingSettings_vaapi(int crf)
+{
+	// The FFmpeg VAAPI encoder exposes a single qp control for CQP mode and
+	// scales it internally for AV1, so the crf value maps directly. Profiles
+	// and levels are codec-specific and best left to the encoder defaults.
+	obs_data_t *settings = obs_data_create();
+	obs_data_set_string(settings, "rate_control", "CQP");
+	obs_data_set_int(settings, "qp", crf);
+	return settings;
+}
+
 static obs_data_t *UpdateRecordingSettings_nvenc(int cqp)
 {
 	obs_data_t *settings = obs_data_create();
@@ -296,6 +307,8 @@ static void UpdateRecordingSettings_crf(enum osn::RecQuality quality, osn::Simpl
 		settings = UpdateRecordingSettings_qsv11(crf, recording->videoEncoder);
 	else if (encFamily == FAMILY_AMD)
 		settings = UpdateRecordingSettings_amd_cqp(crf);
+	else if (encFamily == FAMILY_VAAPI)
+		settings = UpdateRecordingSettings_vaapi(crf);
 	else if (encFamily == FAMILY_APPLE)
 		settings = UpdateRecordingSettings_apple(ultra_hq ? 70 : 50);
 	else

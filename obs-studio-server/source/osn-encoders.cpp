@@ -82,6 +82,15 @@ const std::vector<osn::EncoderUtils::EncoderSettings> osn::EncoderUtils::videoEn
 	// AMD HW AV1
 	{"AMD HW AV1", ADVANCED_ENCODER_AMD_AV1, "Hardware (AMD, AV1)", SIMPLE_ENCODER_AMD_AV1, ADVANCED_ENCODER_AMD_AV1, "", true, true, true, true, true,
 	 false, PRESET_AMD, FAMILY_AMD},
+	// VAAPI H.264 (Linux hardware encoding)
+	{"VAAPI H.264", ADVANCED_ENCODER_VAAPI_H264, "Hardware (VAAPI, H.264)", SIMPLE_ENCODER_VAAPI, ADVANCED_ENCODER_VAAPI_H264, "", true, true, true,
+	 false, true, false, DEFAULT_PRESET, FAMILY_VAAPI},
+	// VAAPI HEVC
+	{"VAAPI HEVC", ADVANCED_ENCODER_VAAPI_HEVC, "Hardware (VAAPI, HEVC)", SIMPLE_ENCODER_VAAPI_HEVC, ADVANCED_ENCODER_VAAPI_HEVC, "", true, true, true,
+	 true, true, false, DEFAULT_PRESET, FAMILY_VAAPI},
+	// VAAPI AV1
+	{"VAAPI AV1", ADVANCED_ENCODER_VAAPI_AV1, "Hardware (VAAPI, AV1)", SIMPLE_ENCODER_VAAPI_AV1, ADVANCED_ENCODER_VAAPI_AV1, "", true, true, true, true,
+	 true, false, DEFAULT_PRESET, FAMILY_VAAPI},
 	// AOM AV1
 	{"AOM AV1", ENCODER_AV1_AOM_FFMPEG, "", "", "", "", true, true, true, true, true, false, DEFAULT_PRESET, FAMILY_FFMPEG},
 	// SVT-AV1

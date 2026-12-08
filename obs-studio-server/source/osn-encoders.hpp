@@ -74,6 +74,14 @@
 #define ADVANCED_ENCODER_AMD_HEVC "h265_texture_amf" //hevc
 #define ADVANCED_ENCODER_AMD_AV1 "av1_texture_amf"   //av1
 
+//obs-ffmpeg VAAPI encoders (Linux hardware encoding)
+#define ADVANCED_ENCODER_VAAPI_H264 "ffmpeg_vaapi"      //h264
+#define ADVANCED_ENCODER_VAAPI_HEVC "hevc_ffmpeg_vaapi" //hevc
+#define ADVANCED_ENCODER_VAAPI_AV1 "av1_ffmpeg_vaapi"   //av1
+#define SIMPLE_ENCODER_VAAPI "vaapi"                    //h264
+#define SIMPLE_ENCODER_VAAPI_HEVC "vaapi_hevc"          //hevc
+#define SIMPLE_ENCODER_VAAPI_AV1 "vaapi_av1"            //av1
+
 //Apple encoders
 #define APPLE_SOFTWARE_VIDEO_ENCODER "com.apple.videotoolbox.videoencoder.h264"
 #define APPLE_HARDWARE_VIDEO_ENCODER "com.apple.videotoolbox.videoencoder.h264.gva"
@@ -99,6 +107,7 @@
 #define FAMILY_AMD "family_amd"
 #define FAMILY_APPLE "family_apple"
 #define FAMILY_FFMPEG "family_ffmpeg"
+#define FAMILY_VAAPI "family_vaapi"
 
 namespace osn {
 namespace EncoderUtils {
